@@ -96,7 +96,12 @@
       "second": "What you do with it is up to you.",
       "revisit": "Revisit",
       "archives": "Explore the archives",
-      "archivesIntro": "Every record in the museum, from 2006 to 2046."
+      "archivesIntro": "Every record in the museum, from 2006 to 2046.",
+      "messages": "Messages to 2050",
+      "messagesIntro": "A time capsule: visitors, or their AI assistant, leave a note for the people of 2050. Published only after confirmation, as plain text.",
+      "messagesEmpty": "The capsule is still empty. Be the first to write to 2050.",
+      "messagesUnavailable": "The capsule is unavailable right now.",
+      "messagesLoading": "Opening the capsule…"
     },
     "lobby": {
       "title": "HUMANITY 2050",

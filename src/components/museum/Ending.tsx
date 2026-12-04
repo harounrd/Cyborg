@@ -7,11 +7,24 @@ import { ending } from "@/config/space";
 import type { MuseumExhibit } from "@/lib/corridor";
 import type { Locale } from "@/lib/i18n";
 import { PRESENT_YEAR } from "@/lib/timeline";
+import { CapsuleWall } from "./CapsuleWall";
 import { Clock2046 } from "./Clock2046";
 import { useGuide } from "./guide";
 import { MuseumFallback } from "./MuseumFallback";
 
-type Labels = { first: string; second: string; revisit: string; archives: string; archivesIntro: string; sources: string };
+type Labels = {
+  first: string;
+  second: string;
+  revisit: string;
+  archives: string;
+  archivesIntro: string;
+  sources: string;
+  messages: string;
+  messagesIntro: string;
+  messagesEmpty: string;
+  messagesUnavailable: string;
+  messagesLoading: string;
+};
 type Props = {
   lang: Locale;
   exhibits: MuseumExhibit[];
@@ -23,7 +36,7 @@ type Props = {
 
 export function Ending({ lang, exhibits, labels, clockLabel, onRevisit, onSpeak }: Props) {
   const reduce = useReducedMotion();
-  const [archive, setArchive] = useState(false);
+  const [view, setView] = useState<"words" | "archive" | "messages">("words");
   const { subtitle } = useGuide();
   const reveal = (step: number) => ({
     initial: { opacity: 0 },
@@ -43,9 +56,13 @@ export function Ending({ lang, exhibits, labels, clockLabel, onRevisit, onSpeak 
       <div className="flex justify-end p-4 sm:p-8">
         <Clock2046 year={PRESENT_YEAR} lang={lang} label={clockLabel} />
       </div>
-      {archive ? (
+      {view === "archive" ? (
         <div className="min-h-0 flex-1">
           <MuseumFallback exhibits={exhibits} intro={labels.archivesIntro} sources={labels.sources} />
+        </div>
+      ) : view === "messages" ? (
+        <div className="min-h-0 flex-1">
+          <CapsuleWall labels={labels} />
         </div>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6 text-center">
@@ -68,13 +85,22 @@ export function Ending({ lang, exhibits, labels, clockLabel, onRevisit, onSpeak 
         >
           {labels.revisit}
         </button>
-        {!archive && (
+        {view !== "archive" && (
           <button
             type="button"
-            onClick={() => setArchive(true)}
+            onClick={() => setView("archive")}
             className="flex min-h-11 items-center font-mono text-label uppercase text-fg-1 underline-offset-4 hover:text-fg-0 hover:underline"
           >
             {labels.archives}
+          </button>
+        )}
+        {view !== "messages" && (
+          <button
+            type="button"
+            onClick={() => setView("messages")}
+            className="flex min-h-11 items-center font-mono text-label uppercase text-fg-1 underline-offset-4 hover:text-fg-0 hover:underline"
+          >
+            {labels.messages}
           </button>
         )}
       </motion.div>

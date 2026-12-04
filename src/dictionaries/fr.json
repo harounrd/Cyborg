@@ -96,7 +96,12 @@
       "second": "Ce que vous en ferez vous appartient.",
       "revisit": "Revisiter",
       "archives": "Explorer les archives",
-      "archivesIntro": "Toutes les archives du musée, de 2006 à 2046."
+      "archivesIntro": "Toutes les archives du musée, de 2006 à 2046.",
+      "messages": "Messages pour 2050",
+      "messagesIntro": "Une capsule temporelle : les visiteurs, ou leur assistant IA, laissent un mot aux habitants de 2050. Publiés seulement après confirmation, en texte brut.",
+      "messagesEmpty": "La capsule est encore vide. Soyez le premier à écrire à 2050.",
+      "messagesUnavailable": "La capsule est momentanément indisponible.",
+      "messagesLoading": "Ouverture de la capsule…"
     },
     "lobby": {
       "title": "HUMANITY 2050",
